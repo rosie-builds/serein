@@ -55,7 +55,8 @@
         '<div class="footer-col"><h4>' + L('shop') + '</h4>' + cats + '<a data-go="/shop">' + L('allProducts') + '</a></div>' +
         '<div class="footer-col"><h4>' + L('support') + '</h4>' +
           '<a data-go="/about">' + L('about') + '</a><a data-go="/contact">' + L('contact') + '</a>' +
-          '<a data-go="/account">' + L('myOrders') + '</a><a data-go="/journal">' + L('journal') + '</a></div>' +
+          '<a data-go="/account">' + L('myOrders') + '</a><a data-go="/journal">' + L('journal') + '</a>' +
+          '<a data-go="/credits">' + (A.state.lang === 'ar' ? 'حقوق الصور' : 'Photo credits') + '</a></div>' +
         '<div class="footer-col footer-list"><h4>' + L('newsletter') + '</h4>' +
           '<p class="footer-small">' + L('newsletterNote') + '</p>' +
           '<form class="news" data-news><input class="input" type="email" placeholder="' + L('email') + '" aria-label="' + L('email') + '"><button class="btn btn-sm" type="submit">' + L('subscribe') + '</button></form>' +

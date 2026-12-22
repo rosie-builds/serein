@@ -143,6 +143,25 @@
     });
   }
 
+
+  function creditsPage() {
+    var ar = A.state.lang === 'ar';
+    var rows = (window.PHOTO_CREDITS || []).map(function (c) {
+      var label = c.product || (ar ? 'صورة الاستوديو' : 'Studio image');
+      return '<li class="credit-row"><span class="credit-file">' + esc(c.file.replace(/\.jpg$/, '')) + '</span>' +
+        '<span class="credit-prod">' + esc(label) + '</span>' +
+        '<a href="' + esc(c.page) + '" target="_blank" rel="noopener">' + (c.by ? '@' + esc(c.by.replace(/^@/, '')) : 'Unsplash') + '</a></li>';
+    }).join('');
+    return '<section class="wrap page-head"><h1 class="display">' + (ar ? 'حقوق الصور' : 'Photo credits') + '</h1>' +
+      '<p class="lede">' + (ar
+        ? 'كل صورة منتج في المتجر صورة حقيقية من Unsplash بترخيص Unsplash: مجانية للاستخدام التجاري وغير التجاري بدون إذن. كل صورة اتاختارت لتطابق المنتج اللي عليها ومخزّنة في الريبو نفسه مش مربوطة من موقع تاني. اسم المصور وصفحة الصورة مذكورين لكل ملف.'
+        : 'Every product photo in this store is a real photograph from Unsplash, used under the Unsplash License: free for commercial and non-commercial use, no permission needed. Each photo was chosen to match the product it sits on, and every file is served from this repo rather than hotlinked. Photographer and photo page are listed for each file.') + '</p></section>' +
+      '<section class="wrap"><ul class="credits">' + rows + '</ul>' +
+      '<p class="fine">' + (ar
+        ? 'الصور منقّاة ومقصوصة محليًا. لو صورة اتشالت من Unsplash بتفضل موجودة في الريبو.'
+        : 'Images are cropped and compressed locally. If a photo is removed from Unsplash it stays in this repo, so the store keeps working.') + '</p></section>';
+  }
+
   function render(route) {
     var inner;
     switch (route.name) {
@@ -158,6 +177,7 @@
       case 'journal': inner = journalPage(); break;
       case 'about': inner = aboutPage(); break;
       case 'contact': inner = contactPage(); break;
+      case 'credits': inner = creditsPage(); break;
       default: inner = C.notFound();
     }
     return banner() + V.shell(route, inner);

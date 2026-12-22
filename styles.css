@@ -446,3 +446,13 @@ body.search-open .search-panel{transform:none;opacity:1}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .rv{opacity:1;transform:none}
 }
+
+
+/* photo credits page */
+.credits{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.credits .credit-row{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.credits .credit-file{font-size:11px;letter-spacing:.04em;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.credits .credit-prod{font-weight:600}
+.credits .credit-row a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.credits .credit-row a:hover{color:var(--ink)}
+@media (max-width:640px){.credits .credit-row{grid-template-columns:1fr;gap:2px;padding:11px 0}}
